@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntiPilot — Windows PC Control for Google Antigravity</title>
+  <meta name="description" content="Windows 11-style desktop control app & MCP host for Google Antigravity only, by Realm. Separate AI cursor, global kill switch, UIPI elevation support, and standalone installer." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="55%" stop-color="#7C3AED"/>
+              <stop offset="100%" stop-color="#EF4444"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 10 L16 52 L27 41.5 L37 56 L43.5 52 L33.5 37.5 L48 35 Z" fill="#111111"/>
+          <circle cx="48" cy="14" r="7" fill="url(#navGrad)"/>
+        </svg>
+        <span class="brand-text">AntiPilot</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">Setup</a>
+        <a href="#tools">MCP Tools</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="https://github.com/Realm-OS-Official/AntiPilot-Plugin" target="_blank" rel="noopener">Plugin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="pill-btn pill-outline" href="https://github.com/Realm-OS-Official/AntiPilot" target="_blank" rel="noopener">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a class="pill-btn pill-dark" href="https://github.com/Realm-OS-Official/AntiPilot/releases/latest/download/AntiPilotSetup.exe">
+          Download <span aria-hidden="true">↓</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">Setup</a>
+      <a href="#tools">MCP Tools</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="https://github.com/Realm-OS-Official/AntiPilot-Plugin" target="_blank" rel="noopener">Plugin</a>
+      <a href="https://github.com/Realm-OS-Official/AntiPilot" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <!-- Announcement Strip -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-inner">
+      <span class="new-badge">✦ NEW</span>
+      <span class="announcement-text">AntiPilot v1.1.0 is live with Windows 11 Fluent UI &amp; Separate AI Cursor</span>
+      <span class="announcement-sep" aria-hidden="true">|</span>
+      <a class="announcement-link" href="https://github.com/Realm-OS-Official/AntiPilot/releases/tag/v1.1.0" target="_blank" rel="noopener">
+        View release →
+      </a>
+      <button class="announcement-close" id="closeAnnouncement" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="heroParticles" class="particle-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <div class="hero-lockup">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="55%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#EF4444"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 10 L16 52 L27 41.5 L37 56 L43.5 52 L33.5 37.5 L48 35 Z" fill="#111111"/>
+            <circle cx="48" cy="14" r="7" fill="url(#heroGrad)"/>
+          </svg>
+          <span>AntiPilot by Realm</span>
+        </div>
+
+        <h1 class="hero-title">
+          Experience desktop control<br />with Google Antigravity
+        </h1>
+
+        <p class="hero-subtitle">
+          A native Windows 11 host and MCP bridge that gives Antigravity eyes, mouse, and keyboard — while keeping your own cursor free.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="pill-btn pill-soft" href="https://github.com/Realm-OS-Official/AntiPilot-Plugin" target="_blank" rel="noopener">
+            Get the plugin
+          </a>
+          <a class="pill-btn pill-dark" href="https://github.com/Realm-OS-Official/AntiPilot/releases/latest/download/AntiPilotSetup.exe">
+            Download <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Dark Showcase Card (Real Recorded Demo Video) -->
+      <div class="container">
+        <div class="dark-showcase">
+          <div class="showcase-topbar">
+            <div class="showcase-title">
+              <span class="status-dot"></span>
+              <span>Live Desktop Recording • Separate AI Cursor + /pc-control</span>
+            </div>
+            <div class="video-chapters" role="group" aria-label="Jump to demo moment">
+              <button class="chapter-pill active" type="button" data-seek="0">0:00 AntiPilot UI</button>
+              <button class="chapter-pill" type="button" data-seek="10">0:10 /pc-control</button>
+              <button class="chapter-pill" type="button" data-seek="28">0:28 Start Menu</button>
+              <button class="chapter-pill" type="button" data-seek="49">0:49 Notepad</button>
+              <button class="chapter-pill" type="button" id="speedToggleBtn">2× Speed</button>
+            </div>
+          </div>
+
+          <div class="video-stage">
+            <video id="demoVideo"
+                   class="demo-video"
+                   src="assets/demo.mp4"
+                   playsinline
+                   preload="metadata"
+                   controls>
+            </video>
+            <button class="video-fab" id="videoFabBtn" type="button" aria-label="Play or pause demo video">
+              <span id="videoFabIcon">▶</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Showcase (Pastel Gradient & Clean Bento Cards like antigravity.google) -->
+    <section class="section hairline-top" id="features">
+      <div class="container">
+        <div class="section-center">
+          <span class="eyebrow-pill">Designed for control</span>
+          <h2 class="section-heading">Built for real Windows workflows</h2>
+          <p class="section-lead">
+            Every detail is engineered for accuracy on high-DPI displays and immediate user safety.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card pastel-blue">
+            <div class="feature-preview">
+              <div class="mini-window">
+                <div class="mini-row"><span>AI Pointer</span><span class="mini-tag green">420, 280</span></div>
+                <div class="mini-row"><span>Your Mouse</span><span class="mini-tag">Untouched</span></div>
+              </div>
+            </div>
+            <h3>Separate AI Cursor</h3>
+            <p>A floating click-through AI pointer glides on screen while your own mouse stays put, returning your cursor right after each click.</p>
+          </article>
+
+          <article class="feature-card pastel-warm">
+            <div class="feature-preview">
+              <div class="mini-window">
+                <div class="mini-kbd">Ctrl</div>
+                <span class="mini-plus">+</span>
+                <div class="mini-kbd">Shift</div>
+                <span class="mini-plus">+</span>
+                <div class="mini-kbd danger">F12</div>
+              </div>
+            </div>
+            <h3>Global Kill Switch</h3>
+            <p>Halt AI mouse and keyboard input from anywhere in Windows with one global hotkey, releasing any held keys or buttons instantly.</p>
+          </article>
+
+          <article class="feature-card pastel-violet">
+            <div class="feature-preview">
+              <div class="mini-window">
+                <div class="mini-row"><span>Taskmgr.exe</span><span class="mini-tag amber">Admin</span></div>
+                <div class="mini-row"><span>UIPI Check</span><span class="mini-tag green">Verified</span></div>
+              </div>
+            </div>
+            <h3>UIPI &amp; Admin Ready</h3>
+            <p>Detects elevated foreground apps instead of silently failing, and includes a one-click Restart as Administrator option.</p>
+          </article>
+
+          <article class="feature-card pastel-mint">
+            <div class="feature-preview">
+              <div class="mini-window">
+                <div class="mini-row"><span>Scale Factor</span><span class="mini-tag">1.5× DPI</span></div>
+                <div class="mini-row"><span>1920×1080</span><span class="mini-tag green">1:1 Pixels</span></div>
+              </div>
+            </div>
+            <h3>PerMonitorV2 DPI Exact</h3>
+            <p>Screenshots, optional 200px coordinate grids, and Win32 SendInput share exact physical pixels across scaled displays.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility / Audience Split (Matching Antigravity's hairline 2-col block) -->
+    <section class="section hairline-top" id="compatibility">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-col">
+            <span class="eyebrow-pill">Google Antigravity only</span>
+            <h2 class="split-title">Built exclusively for<br />Antigravity</h2>
+            <p class="split-copy">
+              AntiPilot packages a native stdio MCP server, global plugin rules, and the <code>/pc-control</code> slash command. Claude Code and Cursor are not supported yet.
+            </p>
+            <div class="split-actions">
+              <a class="pill-btn pill-soft" href="https://github.com/Realm-OS-Official/AntiPilot-Plugin" target="_blank" rel="noopener">
+                Explore plugin
+              </a>
+            </div>
+          </div>
+
+          <div class="split-col hairline-left">
+            <span class="eyebrow-pill">Windows 10 &amp; 11 (x64)</span>
+            <h2 class="split-title">Standalone installer &amp;<br />daily updates</h2>
+            <p class="split-copy">
+              Install per-user or for all users with <code>AntiPilotSetup.exe</code>. Optional daily GitHub release checks ask your permission before updating in place.
+            </p>
+            <div class="split-actions">
+              <a class="pill-btn pill-soft" href="https://github.com/Realm-OS-Official/AntiPilot/releases" target="_blank" rel="noopener">
+                View releases
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Setup Steps (Matching Antigravity's 4-column hairline row) -->
+    <section class="section hairline-top" id="how-it-works">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-heading-sm">Get started in four steps</h2>
+          <a class="pill-btn pill-outline" href="https://github.com/Realm-OS-Official/AntiPilot#readme" target="_blank" rel="noopener">
+            Read docs
+          </a>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Install the app</h3>
+            <p>Run <code>AntiPilotSetup.exe</code> and choose per-user or all-users installation.</p>
+            <a class="step-link" href="https://github.com/Realm-OS-Official/AntiPilot/releases/latest/download/AntiPilotSetup.exe">Download setup &gt;</a>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Install the plugin</h3>
+            <p>Add the companion plugin in Antigravity so every chat has <code>antipilot-pc</code>.</p>
+            <button class="copy-inline" type="button" data-copy="agy plugin install https://github.com/Realm-OS-Official/AntiPilot-Plugin">
+              Copy CLI command &gt;
+            </button>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Use /pc-control</h3>
+            <p>Ask Antigravity to inspect your screen, click buttons, type, or switch windows.</p>
+            <a class="step-link" href="#tools">See 14 MCP tools &gt;</a>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Stay in control</h3>
+            <p>Toggle permissions, watch the Activity Log, or hit <code>Ctrl+Shift+F12</code> anytime.</p>
+            <a class="step-link" href="https://github.com/Realm-OS-Official/AntiPilot/issues" target="_blank" rel="noopener">Report issues &gt;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MCP Tools Strip -->
+    <section class="section hairline-top" id="tools">
+      <div class="container">
+        <div class="tools-box">
+          <div class="tools-info">
+            <span class="eyebrow-pill">14 Native MCP Tools</span>
+            <h2>Everything Antigravity needs on desktop</h2>
+            <p>Exposed over local stdio MCP (<code>AntiPilot.exe --mcp</code>) and routed securely over a user-scoped Named Pipe.</p>
+          </div>
+          <div class="tools-list">
+            <code>pc_screenshot</code>
+            <code>pc_get_state</code>
+            <code>pc_mouse_move</code>
+            <code>pc_mouse_click</code>
+            <code>pc_mouse_down</code>
+            <code>pc_mouse_up</code>
+            <code>pc_mouse_drag</code>
+            <code>pc_mouse_scroll</code>
+            <code>pc_type_text</code>
+            <code>pc_key_press</code>
+            <code>pc_hotkey</code>
+            <code>pc_list_windows</code>
+            <code>pc_focus_window</code>
+            <code>pc_wait</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Dark Download Banner (Matching Antigravity's cobalt-particle dark banner) -->
+    <section class="section download-section">
+      <div class="container">
+        <div class="download-banner">
+          <canvas id="bottomParticles" class="particle-canvas-dark" aria-hidden="true"></canvas>
+          <div class="download-banner-content">
+            <h2 class="download-heading">
+              Download AntiPilot<span class="rainbow-caret" aria-hidden="true"></span>
+            </h2>
+            <p class="download-sub">v1.1.0 for Windows 10 &amp; 11 (x64) • Built for Google Antigravity</p>
+            <div class="download-buttons">
+              <a class="pill-btn pill-white" href="https://github.com/Realm-OS-Official/AntiPilot/releases/latest/download/AntiPilotSetup.exe">
+                Download Setup (.exe)
+              </a>
+              <a class="pill-btn pill-dark-muted" href="https://github.com/Realm-OS-Official/AntiPilot/releases/latest/download/AntiPilot-Portable.exe">
+                Download Portable (.exe)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Signature Full-Width Footer -->
+  <footer class="footer hairline-top">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-tagline">Control your desktop safely</div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="https://github.com/Realm-OS-Official/AntiPilot/releases" target="_blank" rel="noopener">Download</a>
+            <a href="https://github.com/Realm-OS-Official/AntiPilot-Plugin" target="_blank" rel="noopener">Antigravity Plugin</a>
+            <a href="#features">Features</a>
+            <a href="#tools">MCP Tools</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="https://github.com/Realm-OS-Official/AntiPilot" target="_blank" rel="noopener">GitHub Repo</a>
+            <a href="https://github.com/Realm-OS-Official/AntiPilot#readme" target="_blank" rel="noopener">Documentation</a>
+            <a href="https://github.com/Realm-OS-Official/AntiPilot/issues" target="_blank" rel="noopener">Support &amp; Issues</a>
+            <a href="https://realm-os-official.github.io/portfolio/" target="_blank" rel="noopener">Realm Portfolio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">AntiPilot</div>
+
+      <div class="footer-bottom hairline-top">
+        <div class="footer-legal">
+          <span class="realm-credit">Realm</span>
+          <a href="https://realm-os-official.github.io/portfolio/" target="_blank" rel="noopener">About Realm</a>
+          <a href="https://github.com/Realm-OS-Official/AntiPilot" target="_blank" rel="noopener">Source Code</a>
+          <a href="https://github.com/Realm-OS-Official/AntiPilot/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+        <div class="footer-meta">
+          <span>For Google Antigravity • Windows x64</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
