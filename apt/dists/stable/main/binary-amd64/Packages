@@ -1,0 +1,18 @@
+Package: antipilot
+Version: 1.1.4
+Architecture: amd64
+Maintainer: Realm <realmos.official@outlook.com>
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gstreamer1.0-pipewire, xdotool, wmctrl
+Filename: pool/main/a/antipilot/antipilot_1.1.4_amd64.deb
+Size: 23914
+MD5sum: 66c6a945c1c5521cfc8554585e2970aa
+SHA1: a9a98ae1c1f01992c821a580d8f4ffbbc005a9ed
+SHA256: 29492fa7611eb7bc9bb151bc8042368b00dc3a3da65be02cbc8d92da779c1c0a
+Section: utils
+Priority: optional
+Homepage: https://realm-os-official.github.io/AntiPilot-Website/
+Description: Local AI desktop control host for Antigravity and MCP clients
+ AntiPilot provides a human-in-the-loop desktop control app and local
+ MCP server for screenshots, mouse, keyboard, and window automation
+ across Debian and Ubuntu desktops (Wayland portal and X11).
+

@@ -1,0 +1,24 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 10 Dec 2026 18:16:46 +0000
+Description: Official AntiPilot APT Repository by Realm
+Label: AntiPilot
+Origin: AntiPilot
+Suite: stable
+MD5Sum:
+ 545a302ac366da2a06a9eda5682eeccc              198 Release
+ a7aacf36e2f48cbf81bbe7cdafe549b3              817 main/binary-amd64/Packages
+ 9d02fbd0819b976c1c42e9cf1d83e15c              575 main/binary-amd64/Packages.gz
+SHA1:
+ cf04d52dc589bc61ed592790f262932012d70ded              198 Release
+ 204be98a7c20debe621c44ab5d72ce261265fc2f              817 main/binary-amd64/Packages
+ d56b4eaaa8f5121fb791d8f91517ec61f271466f              575 main/binary-amd64/Packages.gz
+SHA256:
+ 74f7cbeaf6556d268e78e2bdbc9c65a83581bb39039440a48b1b808659e55195              198 Release
+ 9334c0551a8a46d431e51a8224929f7b227a172117cf957d25a2fb451be94f15              817 main/binary-amd64/Packages
+ b9ff2d331c58a04ccec4fea2c089628d85558ab0e39b6a182449bee2aaa57c88              575 main/binary-amd64/Packages.gz
+SHA512:
+ 411ce32e701dea6154f4d131ace8ee44cfa12e4b83b14b26f272ef747dc5bbb1afa53de08814e2dc82c2b1eabeed58af43f12371e6d6d881aba946c0b0c7d44b              198 Release
+ 9a578af1269db03015211b3d5652de067b32658f7af385907d46362e305008af4fd82de8a201e319a86b8d5cd133c814f9550d2864d8f2fa5c3fb3dfc3ad7592              817 main/binary-amd64/Packages
+ 99c18b220ac33a3260435e33c5f6023bfb5300c8c9eef5d58997de5d9d00dad502482697e69fc126dc86a7ea78c6689728c03265555210b5dc715d103993366f              575 main/binary-amd64/Packages.gz
