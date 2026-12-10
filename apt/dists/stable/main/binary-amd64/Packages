@@ -1,13 +1,13 @@
 Package: antipilot
-Version: 1.1.4
+Version: 1.1.5
 Architecture: amd64
 Maintainer: Realm <realmos.official@outlook.com>
 Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gstreamer1.0-pipewire, xdotool, wmctrl
-Filename: pool/main/a/antipilot/antipilot_1.1.4_amd64.deb
-Size: 23914
-MD5sum: 66c6a945c1c5521cfc8554585e2970aa
-SHA1: a9a98ae1c1f01992c821a580d8f4ffbbc005a9ed
-SHA256: 29492fa7611eb7bc9bb151bc8042368b00dc3a3da65be02cbc8d92da779c1c0a
+Filename: pool/main/a/antipilot/antipilot_1.1.5_amd64.deb
+Size: 24936
+MD5sum: 4e74b4639fc6d71ec3ad07c10d924bff
+SHA1: c72120e6b7a4d72113af1c85d2159dcffee95195
+SHA256: 13e9da30946fb355d034dca0fb9433c0d36ffe3e0cd0db6afcc6ce7caa73dde1
 Section: utils
 Priority: optional
 Homepage: https://realm-os-official.github.io/AntiPilot-Website/
