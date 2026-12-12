@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Thu, 10 Dec 2026 18:39:10 +0000
+Date: Sat, 12 Dec 2026 15:16:14 +0000
 Description: Official AntiPilot APT Repository by Realm
 Label: AntiPilot
 Origin: AntiPilot
 Suite: stable
 MD5Sum:
- 62b2aa2c026c920c40dd8777af5c7c47              198 Release
- e5514b9ffc15f0f045eb19480a6898d3              817 main/binary-amd64/Packages
- 0e2931804daaeca66eea2908f4472c92              575 main/binary-amd64/Packages.gz
+ 005d0f527c83c38a30423d51f4f8894d              198 Release
+ 6e077da69443113dc75c2d9be225bef9              817 main/binary-amd64/Packages
+ 51fa13c6d0df0db963541e3f807d3ba5              575 main/binary-amd64/Packages.gz
 SHA1:
- d0f7167be5739cdd52444df14c3c8805b36087b9              198 Release
- 777f16d10aeb043c233a47a651e33c3c38e77475              817 main/binary-amd64/Packages
- 44eb838e2c86b1ede76ca5c3e1967daf087fd203              575 main/binary-amd64/Packages.gz
+ 41d7eba5f54027e3ec200c44b85c2708bd16f212              198 Release
+ 9b2286db20b1db7138f6824f48721a1e3de3b707              817 main/binary-amd64/Packages
+ da968a6b746fd7c27d4c6f68b5c8416441514055              575 main/binary-amd64/Packages.gz
 SHA256:
- 7e31fbf19c70d3b063639ea0b5ff2fc5a303cf69c9c69c781e0233397ec8708c              198 Release
- a55d7517469361ff74be8251c76ced7fcee0467201125d3ef69cbdaa4493848b              817 main/binary-amd64/Packages
- 49c6dc3c6843ca11fd3e20117113c6bcc6d19207e75cf81bd8b3491dabad9117              575 main/binary-amd64/Packages.gz
+ 8e683e35f52b80a3629d9f24b08279494864227864205977d18c4c63e0fb55d0              198 Release
+ 297c3372af09db5d7ee808bcb8d96631a38d5bbe27a2ab18dc4cde819bdd1a4c              817 main/binary-amd64/Packages
+ d96c292609032dcfdb9017aa337793d73dc2caf16931284ad829259c1012e213              575 main/binary-amd64/Packages.gz
 SHA512:
- d1ce83acff9da6bd8b018dda4fb7e6d368d78a192f74171859048571c13da89f52f9c606d813156f03ee68872fa0bf8f0a409be84341820d092bf4b6f2683b4a              198 Release
- 31a76a5d49e54eb557aea0061bbfb0625087cdc3162acdfd5fdff62d5a99f3d33ac580f4aac737150e3d89d111bd984eebb947645902afc0c80b5941b7eac34e              817 main/binary-amd64/Packages
- 6d75c81e4c233cfa37080e9e84b2670664b29c0e4c59b4ba1eef9a327f5e171469ecf2d275cb5a770c60efe873f88b31d03f3363b51eb48916d0e99e3f4e9e6f              575 main/binary-amd64/Packages.gz
+ c417d2b760500dd531e08daf905b26f58330dc148ac63c2e678e5a847e47d0f27f2e801ecd347e40f01e1526b1ec60a4bd19c726ba58519aecc75ae6e9ece3e7              198 Release
+ 4c993b6f112eeb326421c3838efb76f40c7749df80622e007d0e8b22ad3bd9163286b4717b7901e2ddaf819b2d733c489b4de56573882df178a544cff9635d6c              817 main/binary-amd64/Packages
+ a7f6628f4bd85cd341141066a7e9da7800261f1d102af8f92107b0c74c828fc36612f498d014b80d2a04951104be024eb6bdfe4d9080b061dede338bd2158462              575 main/binary-amd64/Packages.gz
